@@ -54,7 +54,13 @@ img {vertical-align: middle;}
   align-items: center;
 }
 
-.guide-dropdown {
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin-top: -100px;
+}
+
+.dropdown-toggle {
   cursor: pointer;
   padding: 14px 28px;
   font-size: clamp(20px, 5vw, 26px);
@@ -63,33 +69,82 @@ img {vertical-align: middle;}
   border: 2px solid #333;
   background-color: white;
   color: black;
-  margin-top: -100px;
+  min-width: 260px;
   max-width: 90vw;
-  outline: none;
+  text-align: center;
   transition: 0.3s ease;
-  text-align: center;
-  text-align-last: center;
 }
 
-.guide-dropdown:hover,
-.guide-dropdown:focus {
+.dropdown-toggle:hover,
+.dropdown-toggle:focus {
   border-color: #000;
+  outline: none;
 }
 
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 260px;
+  background-color: white;
+  border: 2px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 30;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
 
-.guide-dropdown option {
+.dropdown-menu.show {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: bold;
   text-align: center;
+  background: transparent;
+  color: black;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-body.dark-mode .guide-dropdown {
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: #f0f0f0;
+  outline: none;
+}
+
+body.dark-mode .dropdown-toggle {
   background-color: #1a1a1a;
   color: lightgray;
   border-color: #555;
 }
 
-body.dark-mode .guide-dropdown:hover,
-body.dark-mode .guide-dropdown:focus {
+body.dark-mode .dropdown-toggle:hover,
+body.dark-mode .dropdown-toggle:focus {
   border-color: lightgray;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #1a1a1a;
+  border-color: #555;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .dropdown-item {
+  color: lightgray;
+}
+
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .dropdown-item:focus {
+  background-color: #2e2e2e;
 }
 
 .slideshow-container {
@@ -223,16 +278,20 @@ body.dark-mode #myNav a {
       <img class="demo w3-opacity w3-hover-opacity-off" src="Logos/0.png" alt="Company Logo" width="10%">
       </div>
       <div class="options">
-        <select id="guide-select" class="guide-dropdown" aria-label="Select a guide" onchange="handleGuideSelect(this)">
-          <option value="" selected disabled>Select a Guide...</option>
-          <option value="Guides/Valinor.md">Valinor</option>
-          <option value="Guides/Basilisk.md">Basilisk</option>
-          <option value="Guides/Elysium.md">Elysium</option>
-          <option value="Guides/Balrog.md">Balrog</option>
-          <option value="Guides/Absalom.md">Absalom</option>
-          <option value="Guides/Cambion.md">Cambion</option>
-          <option value="Guides/Rougarou.md">Rougarou</option>
-        </select>
+        <div class="dropdown">
+          <button type="button" id="dropdownToggle" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown()">
+            Select a Guide ▾
+          </button>
+          <div id="dropdownMenu" class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Valinor.md')">Valinor</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Basilisk.md')">Basilisk</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Elysium.md')">Elysium</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Balrog.md')">Balrog</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Absalom.md')">Absalom</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Cambion.md')">Cambion</button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Guides/Rougarou.md')">Rougarou</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -245,13 +304,36 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.mi
 
 mermaid.initialize({ startOnLoad: false });
 
-function handleGuideSelect(select) {
-  const page = select.value;
-  if (page) {
-    navigateToIframe(page);
-    select.selectedIndex = 0;
-  }
+function toggleDropdown() {
+  const menu = document.getElementById("dropdownMenu");
+  const toggle = document.getElementById("dropdownToggle");
+  const isOpen = menu.classList.toggle("show");
+  toggle.setAttribute("aria-expanded", String(isOpen));
 }
+
+function closeDropdown() {
+  const menu = document.getElementById("dropdownMenu");
+  const toggle = document.getElementById("dropdownToggle");
+  menu.classList.remove("show");
+  toggle.setAttribute("aria-expanded", "false");
+}
+
+function selectGuide(page) {
+  closeDropdown();
+  navigateToIframe(page);
+}
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".dropdown")) {
+    closeDropdown();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeDropdown();
+  }
+});
 
 async function navigateToIframe(page) {
   const content = document.getElementById("contentFrame");
@@ -341,7 +423,8 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
-window.handleGuideSelect = handleGuideSelect;
+window.toggleDropdown = toggleDropdown;
+window.selectGuide = selectGuide;
 window.navigateToIframe = navigateToIframe;
 window.navigateTo = navigateTo;
 window.openNav = openNav;
