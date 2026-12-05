@@ -25,7 +25,7 @@
 body {margin: 0;}
 
 .mySlides {
-  display: none;
+  display: block;
   height: 100vh;
   position: relative;
 }
@@ -52,17 +52,37 @@ img {vertical-align: middle;}
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
 }
 
-.option {
+.guide-dropdown {
   cursor: pointer;
-  padding: 15px 30px;
-  text-decoration: none;
-  font-size: clamp(24px, 6vw, 30px);
+  padding: 14px 28px;
+  font-size: clamp(20px, 5vw, 26px);
   font-weight: bold;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background-color: white;
+  color: black;
   margin-top: -100px;
+  max-width: 90vw;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.guide-dropdown:hover,
+.guide-dropdown:focus {
+  border-color: #000;
+}
+
+body.dark-mode .guide-dropdown {
+  background-color: #1a1a1a;
+  color: lightgray;
+  border-color: #555;
+}
+
+body.dark-mode .guide-dropdown:hover,
+body.dark-mode .guide-dropdown:focus {
+  border-color: lightgray;
 }
 
 .slideshow-container {
@@ -71,39 +91,6 @@ img {vertical-align: middle;}
   position: relative;
   margin: auto;
 }
-
-.slide-navigation {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  margin-top: 20px;
-  padding-bottom: 40px;
-  position: relative;
-  margin-top: -100px;
-  z-index: 20;
-}
-
-.prev,
-.next {
-  cursor: pointer;
-  padding: 12px 24px;
-  color: white;
-  background-color: #333;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  user-select: none;
-  transition: 0.3s ease;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.prev:hover,
-.next:hover {background-color: #000;}
 
 .fade {
   animation-name: fade;
@@ -122,15 +109,6 @@ img {vertical-align: middle;}
 @media only screen and (max-width: 600px) {
   .slide-title {
     padding-top: 25px;
-  }
-  .options {
-    flex-direction: column;
-    gap: 15px;
-  }
-  .prev,
-  .next {
-    font-size: 16px;
-    padding: 12px;
   }
 }
 
@@ -238,46 +216,18 @@ body.dark-mode #myNav a {
       <img class="demo w3-opacity w3-hover-opacity-off" src="Logos/0.png" alt="Company Logo" width="10%">
       </div>
       <div class="options">
-        <a class="option demo w3-opacity w3-hover-opacity-off"
-           onclick="navigateToIframe('Guides/Mythodian.md');">
-          Mythodian
-        </a>
-        <a class="option demo w3-opacity w3-hover-opacity-off"
-           onclick="navigateToIframe('Guides/Symbiote.md');">
-          Symbiote
-        </a>
-        <a class="option demo w3-opacity w3-hover-opacity-off"
-           onclick="navigateToIframe('Guides/Balrog.md');">
-          Balrog
-        </a>
+        <select id="guide-select" class="guide-dropdown" aria-label="Select a guide" onchange="handleGuideSelect(this)">
+          <option value="" selected disabled>Select a Guide...</option>
+          <option value="Guides/Mythodian.md">Mythodian</option>
+          <option value="Guides/Symbiote.md">Symbiote</option>
+          <option value="Guides/Balrog.md">Balrog</option>
+          <option value="Guides/Absalom.md">Absalom</option>
+          <option value="Guides/Rougarou.md">Rougarou</option>
+        </select>
       </div>
     </div>
   </div>
 
-
-  <div class="mySlides fade">
-    <div class="slide-content">
-      <h2 class="slide-title">Valinor</h2>
-      <div class="logo">
-      <img class="demo w3-opacity w3-hover-opacity-off" src="Logos/0.png" alt="Company Logo" width="10%">
-      </div>
-      <div class="options">
-        <a class="option demo w3-opacity w3-hover-opacity-off"
-           onclick="navigateToIframe('Guides/Absalom.md');">
-          Absalom
-        </a>
-        <a class="option demo w3-opacity w3-hover-opacity-off"
-           onclick="navigateToIframe('Guides/Rougarou.md');">
-           Rougarou 
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="slide-navigation">
-   <a class="prev" onclick="plusSlides(-1)">❮</a>
-   <a class="next" onclick="plusSlides(1)">❯</a>
-  </div>
 </div>
 
 
@@ -286,35 +236,12 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.mi
 
 mermaid.initialize({ startOnLoad: false });
 
-let slideIndex = 1;
-showSlides(slideIndex);
-
-/* Move forward/backward */
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-/* Show specific slide */
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-/* Display slide */
-function showSlides(n) {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  if (n > slides.length) {
-    slideIndex = 1;
+function handleGuideSelect(select) {
+  const page = select.value;
+  if (page) {
+    navigateToIframe(page);
+    select.selectedIndex = 0;
   }
-  if (n < 1) {
-    slideIndex = slides.length;
-  }
-  /* Hide all slides */
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  /* Show current slide */
-  slides[slideIndex - 1].style.display = "block";
 }
 
 async function navigateToIframe(page) {
@@ -363,7 +290,6 @@ function openNav() {
 
   document.querySelector(".github-logo").style.display = "none";
   document.getElementById("theme-toggle").style.display = "none";
-  document.querySelector(".slide-navigation").style.display = "none";
 }
 
 function closeNav() {
@@ -371,7 +297,6 @@ function closeNav() {
 
   document.querySelector(".github-logo").style.display = "inline-block";
   document.getElementById("theme-toggle").style.display = "block";
-  document.querySelector(".slide-navigation").style.display = "flex";
 }
 
 const themeToggle = document.getElementById("theme-toggle");
@@ -407,8 +332,7 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
-window.plusSlides = plusSlides;
-window.currentSlide = currentSlide;
+window.handleGuideSelect = handleGuideSelect;
 window.navigateToIframe = navigateToIframe;
 window.navigateTo = navigateTo;
 window.openNav = openNav;
