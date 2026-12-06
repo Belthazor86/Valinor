@@ -8,7 +8,7 @@
 graph TD
     Velinor["Velinor/"] --> Basilisk["Basilisk/"]
     Basilisk --> Websites["Websites/"]
-    Basilisk --> Apps["Apps//"]
+    Basilisk --> Apps["Apps/"]
 
 
     Websites --> Elysium["Elysium/"]
