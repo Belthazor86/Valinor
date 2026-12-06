@@ -42,9 +42,9 @@ Basilisk is a portable gaming browser specifically optimized for the Elysium web
 
 
 <p align="center">
-  <a href="https://github.com/Belthazor86/Valinor/releases/tag/Website">⬇️ Download</a>
+  <a href="">⬇️ Download</a>
    <a href="https://github.com/sponsors/Belthazor86">💖 Support</a>
-  <a href="https://github.com/Belthazor86/Valinor/blob/main/README.md">🏠 Home</a>
+  <a href="https://github.com/Belthazor86/Valinor">🏠 Home</a>
 </p>
 
 
