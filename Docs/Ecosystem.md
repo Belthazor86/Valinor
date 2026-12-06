@@ -20,6 +20,10 @@ graph TD
     Apps --> Rougarou["Rougarou/"]
 
 
+    click Elysium "https://github.com/Belthazor86/Elysium" _self
+    click Dashboard "dashboard.html" _self
+
+
 
 
 ```
