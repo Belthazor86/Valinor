@@ -4,8 +4,8 @@ Valinor is a hub for SteamOS portable apps.
 
 + **[Basilisk:](https://github.com/Belthazor86/Basilisk)** A portable gaming browser that can be used in integration with Elysium and other websites.
 + **[Elysium:](https://github.com/Belthazor86/Elysium)** An integration of Web Apps that can be used to access your content.
-+ **[Balrog:](https://github.com/Belthazor86/Balrog)** A lightweight, portable Flash player designed to easily play your favorite games locally. 
 + **[Absalom:](https://github.com/Belthazor86/Absalom)** A portable emulator launcher designed to easily launch games, recomps, retro ROMs and emulators.
++ **[Balrog:](https://github.com/Belthazor86/Balrog)** A lightweight, portable Flash player designed to easily play your favorite games locally. 
 + **[Cambion:](https://github.com/Belthazor86/Cambion)** A lightweight launcher for executing Windows games. 
 + **[Rougarou:](https://github.com/Belthazor86/Rougarou)** A lightweight launcher for executing Windows software and developer tools. 
 
