@@ -7,7 +7,11 @@
 ```mermaid
 graph TD
     Velinor["Velinor/"] --> Basilisk["Basilisk/"]
-    Basilisk --> Elysium["Elysium/"]
+    Basilisk --> file1["Elysium/"]
+    Basilisk --> file2["Elysium/"]
+
+
+    file1 --> Elysium/["Elysium//"]
 
     Basilisk --> Absalom["Absalom/"]
     Basilisk --> Balrog["Balrog/"]
