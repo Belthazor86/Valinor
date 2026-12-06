@@ -7,13 +7,17 @@
 ```mermaid
 graph TD
     Velinor["Velinor/"] --> Basilisk["Basilisk/"]
-    Basilisk --> Elysium["Elysium/"]
+    Basilisk --> Websites["Websites/"]
+    Basilisk --> Apps["Apps//"]
 
 
-    Basilisk --> Absalom["Absalom/"]
-    Basilisk --> Balrog["Balrog/"]
-    Basilisk --> Cambion["Cambion/"]
-    Basilisk --> Rougarou["Rougarou/"]
+    Websites --> Elysium["Elysium/"]
+
+
+    Apps --> Absalom["Absalom/"]
+    Apps --> Balrog["Balrog/"]
+    Apps --> Cambion["Cambion/"]
+    Apps --> Rougarou["Rougarou/"]
 
 
 
