@@ -26,7 +26,7 @@ graph TD
     click Absalom "https://github.com/Belthazor86/Absalom" _self
     click Balrog "https://github.com/Belthazor86/Balrog" _self
     click Cambion "https://github.com/Belthazor86/Cambion" _self
-    click Rougarou "https://github.com/Belthazor86/Rougarou/blob/main/README.md" _self
+    click Rougarou "https://github.com/Belthazor86/Rougarou" _self
 
 
 ```
