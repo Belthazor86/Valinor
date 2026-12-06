@@ -17,7 +17,9 @@ Description: Valinor is a hub for SteamOS portable apps. Here is a diagram of it
 > 
 > 📝 **Usage:** Valinor applications are for personal use only.
 >
-> 🆘 **Support:** If you have any issues with Valinor please reach out politely in GitHub Discussions
+> 🆘 **Support:** If you have any issues with Valinor please reach out politely in GitHub Discussions.
+>
+> 🛡️ **Security:** All applications are scanned with VirusTotal.
 
 
 
