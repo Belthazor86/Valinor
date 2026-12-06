@@ -6,7 +6,12 @@
 
 ```mermaid
 graph TD
+    Velinor["Velinor/"] --> SteamOS["SteamOS/"]
+
     Velinor["Velinor/"] --> Basilisk["Basilisk/"]
+
+
+
     Basilisk --> Websites["Websites/"]
     Basilisk --> Apps["Apps/"]
 
