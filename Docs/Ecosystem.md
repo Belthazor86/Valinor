@@ -9,7 +9,10 @@ graph TD
     Velinor["Velinor/"] --> Basilisk["Basilisk/"]
     Basilisk --> Elysium["Elysium/"]
 
-    Basilisk --> Elysium["Elysium/"]
+    Basilisk --> Absalom["Absalom/"]
+    Basilisk --> Balrog["Balrog/"]
+    Basilisk --> Cambion["Cambion/"]
+    Basilisk --> Rougarou["Rougarou/"]
 
 
 
