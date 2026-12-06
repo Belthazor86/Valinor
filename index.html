@@ -282,10 +282,10 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.mi
 
 mermaid.initialize({
   startOnLoad: false,
-  themeVariables: {
-    fontSize: "12px"
-  }
+  flowchart: { htmlLabels: false },
+  themeVariables: { fontSize: "12px" }
 });
+
 
 function toggleDropdown() {
   const menu = document.getElementById("dropdownMenu");
