@@ -20,10 +20,13 @@ graph TD
     Apps --> Rougarou["Rougarou/"]
 
 
+    click Velinor "https://github.com/Belthazor86/Valinor" _self
+    click Basilisk "https://github.com/Belthazor86/Basilisk" _self
     click Elysium "https://github.com/Belthazor86/Elysium" _self
-    click Dashboard "dashboard.html" _self
-
-
+    click Absalom "https://github.com/Belthazor86/Absalom" _self
+    click Balrog "https://github.com/Belthazor86/Balrog" _self
+    click Cambion "https://github.com/Belthazor86/Cambion" _self
+    click Rougarou "https://github.com/Belthazor86/Rougarou/blob/main/README.md" _self
 
 
 ```
