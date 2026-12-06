@@ -1,6 +1,8 @@
 # **Valinor**   [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa)](https://github.com/sponsors/Belthazor86)
 
-Valinor is a hub for SteamOS portable apps. Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
+Origin: Valinor (also called the Undying Lands or Blessed Realm) is a fictional realm in J.R.R. Tolkien’s Middle-earth mythology, located on the continent of Aman far west of Middle-earth across the Great Sea **[more](https://en.wikipedia.org/wiki/Valinor)**
+
+Description: Valinor is a hub for SteamOS portable apps. Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
 
 + **[Basilisk:](https://github.com/Belthazor86/Basilisk)** A portable gaming browser that can be used in integration with Elysium and other websites.
 + **[Elysium:](https://github.com/Belthazor86/Elysium)** An integration of Web Apps that can be used to access your content.
