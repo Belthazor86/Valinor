@@ -11,7 +11,7 @@ Valinor is a hub for SteamOS portable apps. Here is a diagram of its [ecosystem]
 
 
 
-> 🚀 **Continuous improvement :** An ongoing effort to enhance the Valinor web platform through updates.
+> 🚀 **Continuous improvement :** An ongoing effort to enhance the Valinor ecosystem.
 > 
 > 📝 **Usage:** Valinor applications are for personal use only.
 >
