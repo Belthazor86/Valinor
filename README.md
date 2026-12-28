@@ -2,7 +2,9 @@
 
 Origin: Valinor (also called the Undying Lands or Blessed Realm) is a fictional realm in J.R.R. Tolkien’s Middle-earth mythology, located on the continent of Aman far west of Middle-earth across the Great Sea **[more](https://en.wikipedia.org/wiki/Valinor)**
 
-Description: Valinor is a hub for SteamOS portable apps. Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
+Description: Valinor is an ecosystem for SteamOS that contains portable applications that are focused on windows gaming, emulation, and  windows apps and tools and can be deployed on USB devices. 
+
+Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
 
 ---
 
