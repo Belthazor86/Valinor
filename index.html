@@ -63,13 +63,8 @@ img {vertical-align: middle;}
   align-items: center;
 }
 
-.dropdown {
-  position: relative;
-  display: inline-block;
+.map-btn {
   margin-top: -100px;
-}
-
-.dropdown-toggle {
   cursor: pointer;
   padding: 14px 28px;
   font-size: clamp(20px, 5vw, 26px);
@@ -84,76 +79,21 @@ img {vertical-align: middle;}
   transition: 0.3s ease;
 }
 
-.dropdown-toggle:hover,
-.dropdown-toggle:focus {
+.map-btn:hover,
+.map-btn:focus {
   border-color: #000;
   outline: none;
 }
 
-.dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  min-width: 260px;
-  background-color: white;
-  border: 2px solid #333;
-  border-radius: 8px;
-  overflow: hidden;
-  z-index: 30;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-.dropdown-menu.show {
-  display: flex;
-  flex-direction: column;
-}
-
-.dropdown-item {
-  width: 100%;
-  padding: 12px 20px;
-  font-size: clamp(18px, 4.5vw, 22px);
-  font-weight: bold;
-  text-align: center;
-  background: transparent;
-  color: black;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.dropdown-item:hover,
-.dropdown-item:focus {
-  background-color: #f0f0f0;
-  outline: none;
-}
-
-body.dark-mode .dropdown-toggle {
+body.dark-mode .map-btn {
   background-color: #1a1a1a;
   color: lightgray;
   border-color: #555;
 }
 
-body.dark-mode .dropdown-toggle:hover,
-body.dark-mode .dropdown-toggle:focus {
+body.dark-mode .map-btn:hover,
+body.dark-mode .map-btn:focus {
   border-color: lightgray;
-}
-
-body.dark-mode .dropdown-menu {
-  background-color: #1a1a1a;
-  border-color: #555;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-}
-
-body.dark-mode .dropdown-item {
-  color: lightgray;
-}
-
-body.dark-mode .dropdown-item:hover,
-body.dark-mode .dropdown-item:focus {
-  background-color: #2e2e2e;
 }
 
 .github-logo {
@@ -302,14 +242,7 @@ body.dark-mode .markdown-body img[src$="#gh-light-mode-only"] {
       <img class="demo w3-opacity w3-hover-opacity-off" src="Logos/0.png" alt="Company Logo" width="10%">
       </div>
       <div class="options">
-        <div class="dropdown">
-          <button type="button" id="dropdownToggle" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown()">
-            Select a Guide ▾
-          </button>
-          <div id="dropdownMenu" class="dropdown-menu" role="menu">
-            <button type="button" class="dropdown-item" role="menuitem" onclick="selectGuide('Docs/Ecosystem.md')">Ecosystem</button>
-          </div>
-        </div>
+        <button type="button" class="map-btn" onclick="navigateToIframe('Docs/Ecosystem.md')">Map</button>
       </div>
     </div>
   </div>
@@ -331,37 +264,6 @@ const marked = new Marked({
   .use(markedAlert())
   .use(gfmHeadingId())
   .use(markedFootnote());
-
-function toggleDropdown() {
-  const menu = document.getElementById("dropdownMenu");
-  const toggle = document.getElementById("dropdownToggle");
-  const isOpen = menu.classList.toggle("show");
-  toggle.setAttribute("aria-expanded", String(isOpen));
-}
-
-function closeDropdown() {
-  const menu = document.getElementById("dropdownMenu");
-  const toggle = document.getElementById("dropdownToggle");
-  menu.classList.remove("show");
-  toggle.setAttribute("aria-expanded", "false");
-}
-
-function selectGuide(page) {
-  closeDropdown();
-  navigateToIframe(page);
-}
-
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".dropdown")) {
-    closeDropdown();
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeDropdown();
-  }
-});
 
 async function navigateToIframe(page) {
   const content = document.getElementById("contentFrame");
@@ -478,8 +380,6 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
-window.toggleDropdown = toggleDropdown;
-window.selectGuide = selectGuide;
 window.navigateToIframe = navigateToIframe;
 window.navigateTo = navigateTo;
 window.openNav = openNav;
