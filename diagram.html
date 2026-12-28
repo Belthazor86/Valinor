@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velinor Repository Hierarchy</title>
+  <style>
+
+    :root {
+      --bg: #ffffff;
+      --grid: rgba(31, 35, 40, 0.08);
+      --surface: #ffffff;
+      --surface-muted: #f6f8fa;
+      --surface-hover: #f6f8fa;
+      --surface-linked: #ffffff;
+      --border: #d1d9e0;
+      --border-linked: #0969da;
+      --line: #d1d9e0;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --btn-bg: #ffffff;
+      --btn-text: #1f2328;
+      --btn-border: #d1d9e0;
+      --btn-hover-border: #1f2328;
+      --tooltip-bg: #1f2328;
+      --tooltip-border: #3d444d;
+      --tooltip-text: #f0f6fc;
+      --tooltip-muted: #9198a1;
+      --tooltip-accent: #4493f8;
+    }
+
+    body.dark-mode {
+      --bg: #0d1117;
+      --grid: rgba(240, 246, 252, 0.08);
+      --surface: #151b23;
+      --surface-muted: #0d1117;
+      --surface-hover: #1f242c;
+      --surface-linked: #151b23;
+      --border: #3d444d;
+      --border-linked: #4493f8;
+      --line: #3d444d;
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --accent: #4493f8;
+      --btn-bg: #1a1a1a;
+      --btn-text: lightgray;
+      --btn-border: #555555;
+      --btn-hover-border: lightgray;
+      --tooltip-bg: #151b23;
+      --tooltip-border: #3d444d;
+      --tooltip-text: #f0f6fc;
+      --tooltip-muted: #9198a1;
+      --tooltip-accent: #4493f8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: 40px 24px 64px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    #theme-toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      font-size: 1.125rem;
+      border-radius: 8px;
+      border: 1px solid var(--btn-border);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    #theme-toggle:hover,
+    #theme-toggle:focus-visible {
+      border-color: var(--btn-hover-border);
+      outline: none;
+    }
+
+    .canvas {
+      overflow-x: auto;
+      padding: 36px 24px 128px;
+      text-align: center;
+    }
+
+    /* Pure CSS top-down hierarchy connectors */
+    .tree, .tree ul, .tree li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tree {
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    .tree ul {
+      display: flex;
+      justify-content: center;
+      padding-top: 28px;
+      position: relative;
+    }
+
+    .tree li {
+      position: relative;
+      padding: 28px 14px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Remove top connector above root */
+    .tree > li {
+      padding-top: 0;
+    }
+
+    /* Horizontal sibling connectors */
+    .tree li::before,
+    .tree li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 50%;
+      width: 50%;
+      height: 28px;
+      border-top: 1.5px solid var(--line);
+    }
+
+    .tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 1.5px solid var(--line);
+    }
+
+    /* Single child gets only the vertical stem drawn by its parent ul::before */
+    .tree li:only-child::before,
+    .tree li:only-child::after {
+      display: none;
+    }
+
+    .tree li:only-child {
+      padding-top: 0;
+    }
+
+    /* Remove outer horizontal arms on first and last siblings */
+    .tree li:first-child::before,
+    .tree li:last-child::after {
+      border: 0 none;
+    }
+
+    /* Rounded inner shoulders */
+    .tree li:last-child::before {
+      border-right: 1.5px solid var(--line);
+      border-top-right-radius: 6px;
+    }
+
+    .tree li:first-child::after {
+      border-top-left-radius: 6px;
+    }
+
+    /* Vertical stem dropping down from parent node */
+    .tree ul::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0;
+      height: 28px;
+      border-left: 1.5px solid var(--line);
+      transform: translateX(-0.75px);
+    }
+
+    /* Node styling */
+    .node {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 128px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .node--folder {
+      border-style: dashed;
+      background-color: var(--surface-muted);
+      color: var(--muted);
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .node--linked {
+      background-color: var(--surface-linked);
+      border-color: var(--border-linked);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .node--linked:hover,
+    .node--linked:focus-visible {
+      transform: translateY(-2px);
+      background-color: var(--surface-hover);
+      box-shadow: 0 8px 20px rgba(9, 105, 218, 0.16);
+      outline: none;
+      z-index: 40;
+    }
+
+    body.dark-mode .node--linked:hover,
+    body.dark-mode .node--linked:focus-visible {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .node--linked:focus-visible {
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.35), 0 8px 20px rgba(9, 105, 218, 0.16);
+    }
+
+    .node-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .node--linked .node-icon {
+      color: var(--accent);
+    }
+
+    /* Hover message tooltip (only rendered on linked nodes) */
+    .tooltip {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 12px);
+      transform: translate(-50%, 6px);
+      width: max-content;
+      max-width: 280px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--tooltip-bg);
+      border: 1px solid var(--tooltip-border);
+      color: var(--tooltip-text);
+      text-align: left;
+      white-space: normal;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.32);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tooltip::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      width: 10px;
+      height: 10px;
+      background-color: var(--tooltip-bg);
+      border-left: 1px solid var(--tooltip-border);
+      border-top: 1px solid var(--tooltip-border);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .tooltip[data-side="top"] {
+      top: auto;
+      bottom: calc(100% + 12px);
+      transform: translate(-50%, -6px);
+    }
+
+    .tooltip[data-side="top"]::before {
+      top: auto;
+      bottom: -6px;
+      border-left: none;
+      border-top: none;
+      border-right: 1px solid var(--tooltip-border);
+      border-bottom: 1px solid var(--tooltip-border);
+    }
+
+    .node--linked:hover .tooltip,
+    .node--linked:focus-visible .tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .tooltip-title {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tooltip-text);
+      margin-bottom: 2px;
+    }
+
+    .tooltip-path {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.6875rem;
+      color: var(--tooltip-accent);
+      margin-bottom: 6px;
+    }
+
+    .tooltip-message {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .tooltip-url {
+      display: block;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.7rem;
+      color: var(--tooltip-muted);
+      word-break: break-all;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .legend {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .legend-swatch--linked {
+      border-color: var(--border-linked);
+      background: var(--surface-linked);
+    }
+
+    .legend-swatch--folder {
+      border-style: dashed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .node, .tooltip {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="header-info">
+        <h1>Velinor Repository Hierarchy</h1>
+        <p class="meta">7 linked repositories · 3 structural folders · Hover any linked node for details</p>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <section class="canvas" aria-label="Hierarchy Diagram">
+      <ul class="tree">
+        <li>
+      <a class="node node--linked" href="https://github.com/Belthazor86/Valinor" target="_self" data-node-id="Velinor" aria-describedby="tip-Velinor">
+        <span class="node-label">Velinor/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Valinor GitHub repository. Root folder of this hierarchy (note: link slug uses &quot;Valinor&quot;).</span>
+        <span id="tip-Velinor" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Velinor/</span>
+          <span class="tooltip-path">Velinor/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Valinor GitHub repository. Root folder of this hierarchy (note: link slug uses &quot;Valinor&quot;).</span>
+          <span class="tooltip-url">github.com/Belthazor86/Valinor</span>
+        </span>
+      </a>
+      <ul>
+        <li>
+      <div class="node node--folder" data-node-id="SteamOS">
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="node-label">SteamOS/</span>
+      </div>
+      <ul>
+        <li>
+      <a class="node node--linked" href="https://github.com/Belthazor86/Basilisk" target="_self" data-node-id="Basilisk" aria-describedby="tip-Basilisk">
+        <span class="node-label">Basilisk/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Basilisk GitHub repository. Parent folder containing Websites/ and Apps/.</span>
+        <span id="tip-Basilisk" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Basilisk/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Basilisk GitHub repository. Parent folder containing Websites/ and Apps/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Basilisk</span>
+        </span>
+      </a>
+      <ul>
+        <li>
+      <div class="node node--folder" data-node-id="Websites">
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="node-label">Websites/</span>
+      </div>
+      <ul>
+        <li><a class="node node--linked" href="https://github.com/Belthazor86/Elysium" target="_self" data-node-id="Elysium" aria-describedby="tip-Elysium">
+        <span class="node-label">Elysium/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Elysium GitHub repository under Websites/.</span>
+        <span id="tip-Elysium" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Elysium/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/Websites/Elysium/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Elysium GitHub repository under Websites/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Elysium</span>
+        </span>
+      </a></li>
+      </ul>
+    </li>
+<li>
+      <div class="node node--folder" data-node-id="Apps">
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="node-label">Apps/</span>
+      </div>
+      <ul>
+        <li><a class="node node--linked" href="https://github.com/Belthazor86/Absalom" target="_self" data-node-id="Absalom" aria-describedby="tip-Absalom">
+        <span class="node-label">Absalom/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Absalom GitHub repository under Apps/.</span>
+        <span id="tip-Absalom" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Absalom/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/Apps/Absalom/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Absalom GitHub repository under Apps/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Absalom</span>
+        </span>
+      </a></li>
+<li><a class="node node--linked" href="https://github.com/Belthazor86/Balrog" target="_self" data-node-id="Balrog" aria-describedby="tip-Balrog">
+        <span class="node-label">Balrog/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Balrog GitHub repository under Apps/.</span>
+        <span id="tip-Balrog" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Balrog/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/Apps/Balrog/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Balrog GitHub repository under Apps/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Balrog</span>
+        </span>
+      </a></li>
+<li><a class="node node--linked" href="https://github.com/Belthazor86/Cambion" target="_self" data-node-id="Cambion" aria-describedby="tip-Cambion">
+        <span class="node-label">Cambion/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Cambion GitHub repository under Apps/.</span>
+        <span id="tip-Cambion" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Cambion/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/Apps/Cambion/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Cambion GitHub repository under Apps/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Cambion</span>
+        </span>
+      </a></li>
+<li><a class="node node--linked" href="https://github.com/Belthazor86/Rougarou" target="_self" data-node-id="Rougarou" aria-describedby="tip-Rougarou">
+        <span class="node-label">Rougarou/</span>
+        <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="sr-only">Opens the Belthazor86/Rougarou GitHub repository under Apps/.</span>
+        <span id="tip-Rougarou" class="tooltip" role="tooltip">
+          <span class="tooltip-title">Rougarou/</span>
+          <span class="tooltip-path">Velinor/SteamOS/Basilisk/Apps/Rougarou/</span>
+          <span class="tooltip-message">Opens the Belthazor86/Rougarou GitHub repository under Apps/.</span>
+          <span class="tooltip-url">github.com/Belthazor86/Rougarou</span>
+        </span>
+      </a></li>
+      </ul>
+    </li>
+      </ul>
+    </li>
+      </ul>
+    </li>
+      </ul>
+    </li>
+      </ul>
+    </section>
+
+    <div class="legend" aria-label="Diagram Legend">
+      <span class="legend-item">
+        <span class="legend-swatch legend-swatch--linked" aria-hidden="true"></span>
+        Linked repository (hover for message, click to open)
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch legend-swatch--folder" aria-hidden="true"></span>
+        Structural folder (no link)
+      </span>
+    </div>
+  </main>
+
+  <script>
+    // Sync light/dark mode with Valinor's body.dark-mode and localStorage("theme")
+    var themeToggle = document.getElementById("theme-toggle");
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    applyTheme(savedTheme ? savedTheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    themeToggle.addEventListener("click", function () {
+      var isDark = !document.body.classList.contains("dark-mode");
+      applyTheme(isDark);
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === "theme") {
+        applyTheme(event.newValue === "dark");
+      }
+    });
+
+    // Keep hover tooltips within the vertical viewport when near the bottom edge
+    document.querySelectorAll('.node--linked').forEach(function (node) {
+      var tip = node.querySelector('.tooltip');
+      if (!tip) return;
+      function adjust() {
+        tip.removeAttribute('data-side');
+        var rect = node.getBoundingClientRect();
+        var spaceBelow = window.innerHeight - rect.bottom;
+        if (spaceBelow < 180 && rect.top > 180) {
+          tip.setAttribute('data-side', 'top');
+        }
+      }
+      node.addEventListener('mouseenter', adjust);
+      node.addEventListener('focus', adjust);
+    });
+  </script>
+</body>
+</html>
