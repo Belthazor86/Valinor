@@ -2,7 +2,9 @@
 
 Origin: Valinor (also called the Undying Lands or Blessed Realm) is a fictional realm in J.R.R. Tolkien’s Middle-earth mythology, located on the continent of Aman far west of Middle-earth across the Great Sea **[more](https://en.wikipedia.org/wiki/Valinor)**
 
-Description: Valinor is a hub for SteamOS portable apps. Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
+Description: Valinor is an ecosystem for SteamOS that contains portable applications that are focused on windows gaming, emulation, and  windows apps and tools and can be deployed on USB devices. 
+
+Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob/main/Docs/Ecosystem.md)
 
 ---
 
@@ -12,7 +14,7 @@ Description: Valinor is a hub for SteamOS portable apps. Here is a diagram of it
 + **[Elysium:](https://github.com/Belthazor86/Elysium)** An integration of Web Apps that can be used to access your content.
 + **[Absalom:](https://github.com/Belthazor86/Absalom)** A portable emulator launcher designed to easily launch games, recomps, retro ROMs and emulators.
 + **[Balrog:](https://github.com/Belthazor86/Balrog)** A lightweight, portable Flash player designed to easily play your favorite games locally. 
-+ **[Cambion:](https://github.com/Belthazor86/Cambion)** A lightweight launcher for executing Windows games. 
++ **[Cambion:](https://github.com/Belthazor86/Cambion)** A lightweight launcher for executing Windows games and recomps. 
 + **[Rougarou:](https://github.com/Belthazor86/Rougarou)** A lightweight launcher for executing Windows software and developer tools. 
 
 ---
