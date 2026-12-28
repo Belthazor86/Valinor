@@ -14,7 +14,9 @@ Here is a diagram of its [ecosystem](https://github.com/Belthazor86/Valinor/blob
 + **[Elysium:](https://github.com/Belthazor86/Elysium)** An integration of Web Apps that can be used to access your content.
 + **[Absalom:](https://github.com/Belthazor86/Absalom)** A portable emulator launcher designed to easily launch games, recomps, retro ROMs and emulators.
 + **[Balrog:](https://github.com/Belthazor86/Balrog)** A lightweight, portable Flash player designed to easily play your favorite games locally. 
-+ **[Cambion:](https://github.com/Belthazor86/Cambion)** A lightweight launcher for executing Windows games and recomps. 
++ **[Cambion:](https://github.com/Belthazor86/Cambion)** A lightweight launcher for executing Windows games and recomps.
++ **[Ragnarok:](https://github.com/Belthazor86/Ragnarok)** A multi content player that plays audiobooks, music,videos and more.
++ **[Revenant:](https://github.com/Belthazor86/Revenant)** A lightweight launcher for executing appimages and tarball.
 + **[Rougarou:](https://github.com/Belthazor86/Rougarou)** A lightweight launcher for executing Windows software and developer tools. 
 
 ---
